@@ -1,0 +1,68 @@
+{
+  "apex_available": [
+    "//apex_available:platform",
+    "com.android.configinfrastructure",
+    "com.android.virt"
+  ],
+  "min_sdk_version": "29",
+  "extra_cfg": ["boringssl"],
+  "features": [
+    "unstable_boringssl"
+  ],
+  "package": {
+    "openssl": {
+      "patch": "patches/Android.bp.diff"
+    }
+  },
+  "run_cargo": false,
+  "module_visibility": {
+    "libopenssl": [
+        ":__subpackages__",
+        "//external/rust/android-crates-io/crates/tokio-openssl",
+        "//packages/modules/ConfigInfrastructure/aconfigd",
+        "//packages/modules/Virtualization/libs/apkverify",
+        "//packages/modules/Virtualization/libs/libclient_vm_csr",
+        "//system/authgraph/boringssl",
+        "//system/keymint/boringssl",
+        "//system/security/keystore2/tests",
+        "//system/security/keystore2/tests/keystore-engine",
+        "//system/software_defined_vehicle/common/third_party/hwtrust_private_key",
+        "//system/software_defined_vehicle/core_services/crypto_rpc",
+        "//system/software_defined_vehicle/core_services/sdv_comms/sdk",
+        "//system/software_defined_vehicle/core_services/service_discovery/sdv_sd_agent",
+        "//system/software_defined_vehicle/core_services/service_discovery/uds_certs",
+        "//system/software_defined_vehicle/core_services/service_discovery/uds_certs/tests",
+        "//system/software_defined_vehicle/core_services/service_discovery/vvmtruststore",
+        "//system/software_defined_vehicle/core_services/vsidl/middleware/rpc/transport/grpc",
+        "//system/software_defined_vehicle/middleware:__subpackages__",
+        "//system/software_defined_vehicle/platform/init_open_dice",
+        "//tools/netsim",
+        "//tools/security/remote_provisioning/hwtrust",
+        "//trusty/user/desktop/app/finger_guard",
+        "//trusty/user/desktop/lib/tpm_commands",
+        "//vendor:__subpackages__"
+    ]
+  },
+  "variants": [
+    {
+      "generate_androidbp": false,
+      "generate_rulesmk": true
+    },
+    {
+      "module_name_overrides": {
+        "libopenssl_sys": "libbssl_sys"
+      }
+    },
+    {
+      "module_name_overrides": {
+        "libopenssl": "libopenssl_static"
+      },
+      "package": {
+        "openssl": {
+          "device_supported": false,
+          "force_rlib": true
+        }
+      }
+    }
+  ]
+}
