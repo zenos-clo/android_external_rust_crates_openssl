@@ -49,6 +49,7 @@ rust_library {
         "//packages/modules/Virtualization/libs/libclient_vm_csr",
         "//system/authgraph/boringssl",
         "//system/keymint/boringssl",
+        "//system/security/keystore2",
         "//system/security/keystore2/tests",
         "//system/security/keystore2/tests/keystore-engine",
         "//system/software_defined_vehicle/common/third_party/hwtrust_private_key",
